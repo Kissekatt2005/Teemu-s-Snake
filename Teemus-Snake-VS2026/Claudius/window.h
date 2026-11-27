@@ -18,7 +18,7 @@ struct Window
 	~Window() {
 		SDL_DestroyWindow(window);
 	}
-	constexpr SDL_Window* get_window() { return window; };
+	constexpr SDL_Window* get_window() const noexcept { return window; };
 private:
 	SDL_Window* window = nullptr;
 };
