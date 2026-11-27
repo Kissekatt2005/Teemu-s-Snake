@@ -1,13 +1,14 @@
 #pragma once
 
 #include "SDL.h"
+#include "window.h"
 #include <stdexcept>
 
 class Renderer
 {
 public:
-    Renderer(SDL_Window* window, int index, Uint32 flags)
-        : renderer(SDL_CreateRenderer(window, index, flags))
+    Renderer(const Window& window, int index, Uint32 flags)
+        : renderer(SDL_CreateRenderer(window.get_window(), index, flags))
     {
         if (renderer == nullptr)
         {

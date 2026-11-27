@@ -137,7 +137,7 @@ int main()
 	SDL_Init(SDL_INIT_EVERYTHING);
 	Window window("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 
-	Renderer renderer(window.get_window(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+	Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	bool running = true;
 	
 	RenderManager renderManager;
