@@ -1,10 +1,24 @@
 #pragma once
+#include <stdexcept>
 #include "SDL.h"
 
-class Window
+struct Window
 {
-public:
-
+	Window(std::string title,int x, int y, int w, int h, Uint32 flags ) {
+		window = SDL_CreateWindow(title.c_str(), x, y, w, h, flags);
+		if (window == nullptr)
+		{
+			throw std::runtime_error(SDL_GetError());
+		}
+	}
+	Window(const Window&) = delete;
+	Window operator=(const Window&) = delete;
+	Window(Window&&) = delete;
+	Window operator=(Window&&) = delete;
+	~Window() {
+		SDL_DestroyWindow(window);
+	}
+	constexpr SDL_Window* get_window() { return window; };
 private:
-    SDL_Window* window_ = nullptr;
+	SDL_Window* window = nullptr;
 };
