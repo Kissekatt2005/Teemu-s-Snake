@@ -20,13 +20,11 @@
 class SDLContext
 {
 public:
-	SDLContext()
+	SDLContext(unsigned flags)
 	{
-		if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
-		{
-			std::runtime_error error(SDL_GetError());
-			SDL_Quit();
-			throw error;
+		if (SDL_Init(flags) != 0)
+		{			
+			throw std::runtime_error(SDL_GetError()); 
 		}
 	}
 	~SDLContext(){SDL_Quit();}
@@ -74,7 +72,7 @@ void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 int main()
 {
 	try {
-		SDLContext sdl;
+		SDLContext sdl(SDL_INIT_TIMER | SDL_INIT_EVENTS | SDL_INIT_VIDEO);
 		Window window("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 
 		Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
@@ -86,7 +84,7 @@ int main()
 		int width = 500;
 		int height = 500;
 		std::string title = "";
-		game.Enter(width, height, title);
+		game.Enter(width, height, title); //TODO: two-step initialization. smell.
 		SDL_SetWindowSize(window.get_window(), width, height);
 		SDL_SetWindowTitle(window.get_window(), title.c_str());
 		SDL_SetWindowPosition(window.get_window(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
@@ -113,8 +111,9 @@ int main()
 	}
 	catch (const std::exception& error)
 	{
-		std::cerr << "Game failed: "
-			<< error.what() << '\n';return 1;
+		std::cerr << "Game failed: " //w'ere in c++26. consider std::print...
+			<< error.what() << '\n';
+		return 1;
 	}
 	return 0;
 }
