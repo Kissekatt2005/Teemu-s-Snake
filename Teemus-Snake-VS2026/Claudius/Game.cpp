@@ -6,7 +6,6 @@
 
 Game::Game() : width(1250), height(700)
 {
-	//Player test, moving two players to collide with each other.
 	playerOne.Initialize();
 	apple.Initialize(10, 10);
 }

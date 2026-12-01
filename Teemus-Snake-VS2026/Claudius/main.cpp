@@ -11,7 +11,7 @@
 #include "Color.h"
 #include "Rectangle.h"
 #include "SDLInit.h"
-
+#include "Constants.hpp"
 #undef main
 
 
@@ -56,15 +56,13 @@ int main()
 	RenderManager renderManager;
 	Game game;
 
-	int width = 500;
-	int height = 500;
+
 	std::string title = "";
 	game.Enter(width, height, title);
 	SDL_SetWindowSize(window.get_window(), width, height);
 	SDL_SetWindowTitle(window.get_window(), title.c_str());
 	SDL_SetWindowPosition(window.get_window(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 
-	float dt = 1.0f / 60.0f;
 	while (running)
 	{
 		SDL_Event e;
@@ -81,7 +79,7 @@ int main()
 		game.Render(renderManager);
 		DrawFrame(renderer.get_renderer(), renderManager);
 		renderManager.Clear();
-		SDL_Delay(1000 / 20); //<- "Framerate".
+		SDL_Delay(delayfps); //<- "Framerate".
 	}
 	return 0;
 }

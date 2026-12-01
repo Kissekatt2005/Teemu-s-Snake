@@ -107,6 +107,9 @@
     <ClInclude Include="SDLinit.h">
       <Filter>Header Files\Systems</Filter>
     </ClInclude>
+    <ClInclude Include="Constants.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="$(SdlLibDir)SDL2.dll" />
