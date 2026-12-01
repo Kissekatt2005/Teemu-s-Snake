@@ -10,6 +10,7 @@
 #include <exception>
 #include "Color.h"
 #include "Rectangle.h"
+#include "SDLInit.h"
 
 #undef main
 
@@ -52,54 +53,43 @@ void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 
 int main()
 {
-	if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
+	SDLI SDLinit(SDL_INIT_EVERYTHING);
+
+	Window window("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
+
+	Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+	bool running = true;
+
+	RenderManager renderManager;
+	Game game;
+
+	int width = 500;
+	int height = 500;
+	std::string title = "";
+	game.Enter(width, height, title);
+	SDL_SetWindowSize(window.get_window(), width, height);
+	SDL_SetWindowTitle(window.get_window(), title.c_str());
+	SDL_SetWindowPosition(window.get_window(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+
+	float dt = 1.0f / 60.0f;
+	while (running)
 	{
-		std::cerr << "SDL initialization failed: "
-			<< SDL_GetError() << '\n';
-		return 1;
-	}
-	try {
-		Window window("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
-
-		Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
-		bool running = true;
-
-		RenderManager renderManager;
-		Game game;
-
-		int width = 500;
-		int height = 500;
-		std::string title = "";
-		game.Enter(width, height, title);
-		SDL_SetWindowSize(window.get_window(), width, height);
-		SDL_SetWindowTitle(window.get_window(), title.c_str());
-		SDL_SetWindowPosition(window.get_window(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
-
-		float dt = 1.0f / 60.0f;
-		while (running)
+		SDL_Event e;
+		while (SDL_PollEvent(&e))
 		{
-			SDL_Event e;
-			while (SDL_PollEvent(&e))
+			switch (e.type)
 			{
-				switch (e.type)
-				{
-				case SDL_QUIT: running = false; break;
-				case SDL_KEYDOWN: game.OnKeyDown(e.key.keysym.sym); break;
-				case SDL_KEYUP: game.OnKeyUp(e.key.keysym.sym); break;
-				}
+			case SDL_QUIT: running = false; break;
+			case SDL_KEYDOWN: game.OnKeyDown(e.key.keysym.sym); break;
+			case SDL_KEYUP: game.OnKeyUp(e.key.keysym.sym); break;
 			}
-			game.Update(dt);
-			game.Render(renderManager);
-			DrawFrame(renderer.get_renderer(), renderManager);
-			renderManager.Clear();
-			SDL_Delay(1000 / 20); //<- "Framerate".
 		}
+		game.Update(dt);
+		game.Render(renderManager);
+		DrawFrame(renderer.get_renderer(), renderManager);
+		renderManager.Clear();
+		SDL_Delay(1000 / 20); //<- "Framerate".
 	}
-	catch (const std::exception& error)
-	{
-		std::cerr << "Game failed: "
-			<< error.what() << '\n';SDL_Quit();return 1;
-	}
-	SDL_Quit();
+
 	return 0;
 }
