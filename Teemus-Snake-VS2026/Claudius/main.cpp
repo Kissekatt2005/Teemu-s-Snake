@@ -10,30 +10,12 @@
 #include <exception>
 #include "Color.h"
 #include "Rectangle.h"
-#include <stdexcept>
+#include "SDLInit.h"
 
 #undef main
 
 
 // RenderManager
-
-class SDLContext
-{
-public:
-	SDLContext(unsigned flags)
-	{
-		if (SDL_Init(flags) != 0)
-		{			
-			throw std::runtime_error(SDL_GetError()); 
-		}
-	}
-	~SDLContext(){SDL_Quit();}
-
-	SDLContext(const SDLContext&) = delete;
-	SDLContext& operator=(const SDLContext&) = delete;
-	SDLContext(SDLContext&&) = delete;
-	SDLContext& operator=(SDLContext&&) = delete;
-};
 
 struct RenderImpl
 {
@@ -72,7 +54,7 @@ void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 int main()
 {
 	try {
-		SDLContext sdl(SDL_INIT_TIMER | SDL_INIT_EVENTS | SDL_INIT_VIDEO);
+		SDLI sdl(SDL_INIT_TIMER | SDL_INIT_EVENTS | SDL_INIT_VIDEO);
 		Window window("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 
 		Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);

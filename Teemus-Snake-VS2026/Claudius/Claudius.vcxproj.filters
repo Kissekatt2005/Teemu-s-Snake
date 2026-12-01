@@ -104,6 +104,9 @@
     <ClInclude Include="Renderer.h">
       <Filter>Header Files\Systems</Filter>
     </ClInclude>
+    <ClInclude Include="SDLinit.h">
+      <Filter>Header Files\Systems</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="$(SdlLibDir)SDL2.dll" />
