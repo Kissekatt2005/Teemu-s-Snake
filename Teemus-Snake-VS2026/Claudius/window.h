@@ -11,6 +11,7 @@ struct Window
 			throw std::runtime_error(SDL_GetError());
 		}
 
+		SDL_SetWindowPosition(this->window, x, y);
 		width = w;
 		height = h;
 	}

@@ -57,16 +57,13 @@ int main()
 		SDLI sdl(SDL_INIT_TIMER | SDL_INIT_EVENTS | SDL_INIT_VIDEO);
 		static constexpr int width = 1250;
 		static constexpr int height = 700;
-		Window window("Snake", 0, 0, width,height, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
+		Window window("Snake", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width,height, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 
 		Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 		bool running = true;
 
 		RenderManager renderManager;
 		Game game;
-
-		SDL_SetWindowSize(window.get_window(), width, height);
-		SDL_SetWindowPosition(window.get_window(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 
 		float dt = 1.0f / 60.0f;
 		while (running)
