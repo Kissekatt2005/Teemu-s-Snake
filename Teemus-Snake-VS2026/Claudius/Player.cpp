@@ -5,7 +5,7 @@
 
 void Player::Initialize()
 {
-	color.SetColor(0,255,0,0);
+	color.SetColor(0, 255, 0, 0);
 	rect.SetBounds(0, 0, size, size);
 	trans.SetPosition(starting_x, starting_y);
 	player_score = 0;
@@ -35,91 +35,48 @@ void Player::Update(double dt)
 
 	for (int i = 1; i < (player_size - 1); i++)
 	{
-			x_array_difference[i] = parts[i].trans.GetX() - parts[i + 1].trans.GetX();
-			y_array_difference[i] = parts[i].trans.GetY() - parts[i + 1].trans.GetY();
+		x_array_difference[i] = parts[i].trans.GetX() - parts[i + 1].trans.GetX();
+		y_array_difference[i] = parts[i].trans.GetY() - parts[i + 1].trans.GetY();
 	}
 
-	if (moving_left == true)
+
+	trans.ChangePosition(direction.x * movement_speed, direction.y * movement_speed);
+	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
+
+	for (int i = 1; i < player_size; i++)
 	{
-		trans.ChangePosition(-movement_speed, 0);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
+		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
 	}
-	else if (moving_right == true)
-	{
-		trans.ChangePosition(movement_speed, 0);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
 
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
-	}
-	else if (moving_up == true)
-	{
-		trans.ChangePosition(0, -movement_speed);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
-	}
-	else if (moving_down == true)
-	{
-		trans.ChangePosition(0, movement_speed);
-		parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-		for (int i = 1; i < player_size; i++)
-		{
-			parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-		}
-	}
 }
 
 void Player::OnKeyDown(SDL_Keycode key)
 {
 	if (key == SDLK_LEFT)
 	{
-		moving_left = true;
-		moving_right = false;
-		moving_up = false;
-		moving_down = false;
+		direction = { -1.0f,0.f };
 	}
 	else if (key == SDLK_RIGHT)
 	{
-		moving_left = false;
-		moving_right = true;
-		moving_up = false;
-		moving_down = false;
+		direction = { 1.f,0.f };
+
 	}
 	else if (key == SDLK_UP)
 	{
-		moving_left = false;
-		moving_right = false;
-		moving_up = true;
-		moving_down = false;
+		direction = { .0f,-1.f };
+
 	}
 	else if (key == SDLK_DOWN)
 	{
-		moving_left = false;
-		moving_right = false;
-		moving_up = false;
-		moving_down = true;
+		direction = { .0f,1.f };
+
 	}
 }
 
 void Player::ResetPlayer()
 {
 	player_score = 0;
-	moving_right = false;
-	moving_left = false;
-	moving_up = false;
-	moving_down = false;
+	direction = { .0f, .0f };
 
 	trans.SetPosition(starting_x, starting_y);
 }

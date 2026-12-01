@@ -35,10 +35,7 @@ struct Player
 	static constexpr float starting_x = 300.0f;
 	static constexpr float starting_y = 300.0f;
 
-	bool moving_right = false;
-	bool moving_left = false;
-	bool moving_up = false;
-	bool moving_down = false;
+	Vector2 direction = { .0f, .0f };
 
 	float x_array_difference[player_size] = {};
 	float y_array_difference[player_size] = {};
