@@ -10,6 +10,9 @@ struct Window
 		{
 			throw std::runtime_error(SDL_GetError());
 		}
+
+		width = w;
+		height = h;
 	}
 	Window(const Window&) = delete;
 	Window operator=(const Window&) = delete;
@@ -19,6 +22,10 @@ struct Window
 		SDL_DestroyWindow(window);
 	}
 	constexpr SDL_Window* get_window() const noexcept { return window; };
+	constexpr int get_width() const noexcept { return width; }
+	constexpr int get_height() const noexcept { return height; }
 private:
 	SDL_Window* window = nullptr;
+	int width = 500;
+	int height = 500;
 };

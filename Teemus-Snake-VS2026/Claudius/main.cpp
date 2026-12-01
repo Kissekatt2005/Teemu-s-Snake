@@ -55,7 +55,9 @@ int main()
 {
 	try {
 		SDLI sdl(SDL_INIT_TIMER | SDL_INIT_EVENTS | SDL_INIT_VIDEO);
-		Window window("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
+		static constexpr int width = 1250;
+		static constexpr int height = 700;
+		Window window("Base", 0, 0, width,height, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 
 		Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 		bool running = true;
@@ -63,10 +65,7 @@ int main()
 		RenderManager renderManager;
 		Game game;
 
-		int width = 500;
-		int height = 500;
 		std::string title = "";
-		game.Enter(width, height, title); //TODO: two-step initialization. smell.
 		SDL_SetWindowSize(window.get_window(), width, height);
 		SDL_SetWindowTitle(window.get_window(), title.c_str());
 		SDL_SetWindowPosition(window.get_window(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
