@@ -17,7 +17,7 @@ struct Player
 	};
 
 	//Static == belongs to the class, not the object of the class.
-	static const int player_size = 50;
+	static constexpr int player_size = 50;
 	PlayerPart parts[player_size];
 	
 	Transform trans;
@@ -30,9 +30,9 @@ struct Player
 	void ResetPlayer();
 
 	int size = 10;
-	const float movement_speed = 10.0f;
-	const float starting_x = 300.0f;
-	const float starting_y = 300.0f;
+	static constexpr float movement_speed = 10.0f;
+	static constexpr float starting_x = 300.0f;
+	static constexpr float starting_y = 300.0f;
 
 	bool moving_right = false;
 	bool moving_left = false;
