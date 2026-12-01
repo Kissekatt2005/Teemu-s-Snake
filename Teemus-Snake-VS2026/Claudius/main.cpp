@@ -1,4 +1,4 @@
-﻿#include "SDL.h"
+#include "SDL.h"
 #include "RenderManager.h"
 #include "ResourceManager.h"
 #include "Game.h"
@@ -31,6 +31,23 @@ void RenderManager::Render(const Rectangle& rect, const Color& color, const Tran
 void RenderManager::Clear()
 {
 	rectEntries.clear();
+}
+
+void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
+{
+	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+	SDL_RenderClear(renderer);
+	for (const auto& entry : renderManager.rectEntries)
+	{
+		SDL_SetRenderDrawColor(renderer, entry.color.r, entry.color.g, entry.color.b, entry.color.a);
+		SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
+					   static_cast<int>(entry.trans.position.y),
+					   entry.rect.w,
+					   entry.rect.h };
+		//SDL_RenderDrawRect(renderer, &rect);	// <- If you want to draw the "outline" of the rectangle.
+		SDL_RenderFillRect(renderer, &rect);  // <- If you want to draw a "filled" rectangle. 
+	}
+	SDL_RenderPresent(renderer);
 }
 
 int main()
@@ -71,23 +88,9 @@ int main()
 				case SDL_KEYUP: game.OnKeyUp(e.key.keysym.sym); break;
 				}
 			}
-
 			game.Update(dt);
 			game.Render(renderManager);
-
-			SDL_SetRenderDrawColor(renderer.get_renderer(), 0, 0, 0, 0);
-			SDL_RenderClear(renderer.get_renderer());
-			for (auto&& entry : renderManager.rectEntries)
-			{
-				SDL_SetRenderDrawColor(renderer.get_renderer(), entry.color.r, entry.color.g, entry.color.b, entry.color.a);
-				SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
-							   static_cast<int>(entry.trans.position.y),
-							   entry.rect.w,
-							   entry.rect.h };
-				//SDL_RenderDrawRect(renderer, &rect);	// <- If you want to draw the "outline" of the rectangle.
-				SDL_RenderFillRect(renderer.get_renderer(), &rect);  // <- If you want to draw a "filled" rectangle. 
-			}
-			SDL_RenderPresent(renderer.get_renderer());
+			DrawFrame(renderer.get_renderer(), renderManager);
 			renderManager.Clear();
 			SDL_Delay(1000 / 20); //<- "Framerate".
 		}
