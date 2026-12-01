@@ -10,11 +10,32 @@
 #include <exception>
 #include "Color.h"
 #include "Rectangle.h"
+#include <stdexcept>
 
 #undef main
 
 
 // RenderManager
+
+class SDLContext
+{
+public:
+	SDLContext()
+	{
+		if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
+		{
+			std::runtime_error error(SDL_GetError());
+			SDL_Quit();
+			throw error;
+		}
+	}
+	~SDLContext(){SDL_Quit();}
+
+	SDLContext(const SDLContext&) = delete;
+	SDLContext& operator=(const SDLContext&) = delete;
+	SDLContext(SDLContext&&) = delete;
+	SDLContext& operator=(SDLContext&&) = delete;
+};
 
 struct RenderImpl
 {
@@ -52,13 +73,8 @@ void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 
 int main()
 {
-	if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
-	{
-		std::cerr << "SDL initialization failed: "
-			<< SDL_GetError() << '\n';
-		return 1;
-	}
 	try {
+		SDLContext sdl;
 		Window window("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 
 		Renderer renderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
@@ -98,8 +114,7 @@ int main()
 	catch (const std::exception& error)
 	{
 		std::cerr << "Game failed: "
-			<< error.what() << '\n';SDL_Quit();return 1;
+			<< error.what() << '\n';return 1;
 	}
-	SDL_Quit();
 	return 0;
 }
