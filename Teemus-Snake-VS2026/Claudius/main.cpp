@@ -15,18 +15,6 @@
 #undef main
 
 
-// RenderManager
-
-void RenderManager::Render(const Rectangle& rect, const Color& color, const Transform& trans)
-{
-	rectEntries.push_back({ rect, color, trans });
-}
-
-void RenderManager::Clear()
-{
-	rectEntries.clear();
-}
-
 void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 {
 	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);

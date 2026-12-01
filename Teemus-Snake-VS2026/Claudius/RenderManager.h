@@ -16,9 +16,9 @@ struct RenderManager
 		const Transform& trans;
 	};
 
+	std::vector<RectEntry> rectEntries;
 
 	void Render(const Rectangle& rect, const Color& color, const Transform& trans);
 	void Clear();
 
-	std::vector<RectEntry> rectEntries;
 };
