@@ -30,24 +30,17 @@ void Player::Render(RenderManager& renderManager)
 
 void Player::Update(double dt)
 {
-	x_array_difference[0] = trans.GetX() - parts[0].trans.GetX();
-	y_array_difference[0] = trans.GetY() - parts[0].trans.GetY();
+	if (direction.x == 0 && direction.y == 0) return;
 
-	for (int i = 1; i < (player_size - 1); i++)
+	for (int i = player_size - 1; i > 0; i--)
 	{
-		x_array_difference[i] = parts[i].trans.GetX() - parts[i + 1].trans.GetX();
-		y_array_difference[i] = parts[i].trans.GetY() - parts[i + 1].trans.GetY();
+		parts[i].trans = parts[i - 1].trans;
 	}
 
+	parts[0].trans = trans;
 
-	trans.ChangePosition(direction.x * movement_speed, direction.y * movement_speed);
-	parts[0].trans.ChangePosition(x_array_difference[0], y_array_difference[0]);
-
-	for (int i = 1; i < player_size; i++)
-	{
-		parts[i].trans.ChangePosition(x_array_difference[i - 1], y_array_difference[i - 1]);
-	}
-
+	trans.ChangePosition(direction.x * movement_speed,
+		direction.y * movement_speed);
 }
 
 void Player::OnKeyDown(SDL_Keycode key)

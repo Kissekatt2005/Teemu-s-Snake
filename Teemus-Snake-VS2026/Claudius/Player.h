@@ -37,8 +37,5 @@ struct Player
 
 	Vector2 direction = { .0f, .0f };
 
-	float x_array_difference[player_size] = {};
-	float y_array_difference[player_size] = {};
-
 	int player_score = 0;
 };
