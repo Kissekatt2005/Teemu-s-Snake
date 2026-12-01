@@ -13,22 +13,6 @@
 
 #undef main
 
-// ResourceManager 
-
-struct ResourceImpl
-{
-	ResourceImpl(SDL_Renderer* renderer) : renderer(renderer) {};
-	std::vector<std::pair<std::string, SDL_Texture*>> textures;
-	SDL_Renderer* renderer;
-	SDL_Texture* GetTexture(unsigned int id)
-	{
-		if (id < textures.size())
-			return textures[id].second;
-		else
-			return nullptr;
-	}
-};
-
 
 // RenderManager
 
@@ -64,9 +48,7 @@ int main()
 		bool running = true;
 
 		RenderManager renderManager;
-		ResourceImpl resourceImpl(renderer.get_renderer());
-		ResourceManager resourceManager(resourceImpl);
-		Game game(resourceManager);
+		Game game;
 
 		int width = 500;
 		int height = 500;
