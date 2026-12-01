@@ -91,5 +91,10 @@ int main()
 			<< error.what() << '\n';
 		return 1;
 	}
+	catch (...)
+	{
+		std::cerr << "Unknown error" << '\n';
+		return 1;
+	}
 	return 0;
 }
