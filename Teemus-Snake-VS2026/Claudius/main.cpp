@@ -17,6 +17,26 @@
 
 // RenderManager
 
+class SDLContext
+{
+public:
+	SDLContext()
+	{
+		if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
+		{
+			std::runtime_error error(SDL_GetError());
+			SDL_Quit();
+			throw error;
+		}
+	}
+	~SDLContext(){SDL_Quit();}
+
+	SDLContext(const SDLContext&) = delete;
+	SDLContext& operator=(const SDLContext&) = delete;
+	SDLContext(SDLContext&&) = delete;
+	SDLContext& operator=(SDLContext&&) = delete;
+};
+
 struct RenderImpl
 {
 	SDL_Renderer* renderer;
@@ -90,6 +110,5 @@ int main()
 		renderManager.Clear();
 		SDL_Delay(1000 / 20); //<- "Framerate".
 	}
-
 	return 0;
 }
