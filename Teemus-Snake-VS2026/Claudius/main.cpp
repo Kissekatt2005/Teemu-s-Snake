@@ -2,13 +2,14 @@
 #include "RenderManager.h"
 #include "ResourceManager.h"
 #include "Game.h"
-#include "Sprite.h"
 #include "Transform.h"
 #include "Image.h"
 #include "window.h"
 #include "Renderer.h"
 #include <iostream>
 #include <exception>
+#include "Color.h"
+#include "Rectangle.h"
 
 #undef main
 
@@ -76,10 +77,6 @@ struct RenderImpl
 
 };
 
-void RenderManager::Render(const Sprite& sprite, const Transform& trans)
-{
-	spriteEntries.push_back({ sprite, trans });
-}
 
 void RenderManager::Render(const Rectangle& rect, const Color& color, const Transform& trans)
 {
@@ -88,7 +85,6 @@ void RenderManager::Render(const Rectangle& rect, const Color& color, const Tran
 
 void RenderManager::Clear()
 {
-	spriteEntries.clear();
 	rectEntries.clear();
 }
 
@@ -138,27 +134,6 @@ int main()
 
 			SDL_SetRenderDrawColor(renderer.get_renderer(), 0, 0, 0, 0);
 			SDL_RenderClear(renderer.get_renderer());
-			for (auto&& entry : renderManager.spriteEntries)
-			{
-				if (entry.sprite.image != nullptr)
-				{
-					SDL_Rect src{ entry.sprite.source.x, entry.sprite.source.y, entry.sprite.source.w, entry.sprite.source.h };
-					SDL_Rect dst{ static_cast<int>(entry.trans.position.x),
-								  static_cast<int>(entry.trans.position.y),
-								  static_cast<int>(entry.sprite.image->width),
-								  static_cast<int>(entry.sprite.image->height) };
-					SDL_RenderCopy(renderer.get_renderer(), resourceImpl.GetTexture(entry.sprite.image->id), &src, &dst);
-				}
-				else
-				{
-					SDL_SetRenderDrawColor(renderer.get_renderer(), entry.sprite.color.r, entry.sprite.color.g, entry.sprite.color.b, entry.sprite.color.a);
-					SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
-								   static_cast<int>(entry.trans.position.y),
-								   entry.sprite.source.w,
-								   entry.sprite.source.h };
-					SDL_RenderDrawRect(renderer.get_renderer(), &rect);
-				}
-			}
 			for (auto&& entry : renderManager.rectEntries)
 			{
 				SDL_SetRenderDrawColor(renderer.get_renderer(), entry.color.r, entry.color.g, entry.color.b, entry.color.a);
